@@ -595,7 +595,7 @@ function Spreadsheet({
                             contentEditable={!cellReadonly}
                             suppressContentEditableWarning
                             onFocus={(e) => {
-                              if (selectAllOnClick) return;
+                              if (!selectAllOnClick) return;
                               const el = e.currentTarget;
                               const range = document.createRange();
                               range.selectNodeContents(el);

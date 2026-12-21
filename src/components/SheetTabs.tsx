@@ -115,6 +115,7 @@ interface SheetTabsProps {
   tabBarAddon?: (nodePath: string[]) => ReactNode;
   tabAddon?: (nodePath: string[], label: string, hasChildren: boolean) => ReactNode;
   styles?: Record<string, string>;
+  selectAllOnClick?: boolean,
 }
 
 interface TabBarsProps {
@@ -266,7 +267,8 @@ function SheetTabs({
   hideTabs = false,
   tabBarAddon,
   tabAddon,
-  styles
+  styles,
+  selectAllOnClick,
 }: SheetTabsProps) {
   const pageNames = useMemo(() => Object.keys(pages), [pages]);
   const tree = useMemo(() => buildTabTree(pageNames), [pageNames]);
@@ -328,6 +330,7 @@ function SheetTabs({
         activePage={currentPage}
         getDropdownOptions={getDropdownOptions ? (col: number, row: number) => getDropdownOptions(currentPage, col, row) : undefined}
         onAction={onAction}
+        selectAllOnClick={selectAllOnClick}
       />
     </div>
   );

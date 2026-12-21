@@ -8,8 +8,8 @@
   ],
   "exports": {
     ".": {
-        "import": "./dist/index.js",
-        "types": "./dist/index.d.ts"
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
     }
   },
   "scripts": {
@@ -29,7 +29,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4"
+    "vite": "^8.4.4",
+    "vite-plugin-lib-inject-css": "^2.2.2"
   },
   "dependencies": {
     "@bucky24/toolbox": "^0.8.4"
