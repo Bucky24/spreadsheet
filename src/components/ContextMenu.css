@@ -1,6 +1,6 @@
 .context-menu {
-  background-color: var(--bg-panel);
-  border: 1px solid var(--border);
+  background-color: var(--backgroundColor);
+  border: 1px solid var(--borderColor);
   border-radius: 4px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   z-index: 1000;
@@ -9,7 +9,7 @@
 }
 
 .context-menu button {
-  background-color: var(--bg-panel) !important;
+  background-color: var(--backgroundColor) !important;
   color: var(--text) !important;
   display: block;
   width: 100%;
@@ -21,7 +21,7 @@
 }
 
 .context-menu button:hover {
-  background-color: var(--hover-bg) !important;
+  background-color: var(--hoverBackgroundColor) !important;
 }
 
 .context-menu button.danger {
@@ -29,5 +29,5 @@
 }
 
 .context-menu button.danger:hover {
-  background-color: var(--hover-bg) !important;
+  background-color: var(--hoverBackgroundColor) !important;
 }

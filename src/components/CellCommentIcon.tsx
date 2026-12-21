@@ -6,8 +6,8 @@ import './CellCommentIcon.css';
 interface CellCommentIconProps {
   comment: string;
   // The cell's own background color (CellData.backgroundColor), so the icon strip blends into
-  // the cell instead of always showing the default --bg-raised regardless of the cell's [bg:...]
-  // tag. Falls back to --bg-raised (via CSS) when the cell has no explicit background.
+  // the cell instead of always showing the default --backgroundHoverColor regardless of the cell's [bg:...]
+  // tag. Falls back to --backgroundHoverColor (via CSS) when the cell has no explicit background.
   backgroundColor?: string;
 }
 

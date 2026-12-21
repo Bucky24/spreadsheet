@@ -9,11 +9,10 @@
     "resolveJsonModule": true,
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
+    "rootDir": "./src",
     "outDir": "./dist",
-    "paths": {
-      "@bucky24/spreadsheet": ["./src/index.ts"],
-      "@bucky24/spreadsheet/*": ["./src/*"]
-    }
+    "declaration": true,
+    "emitDeclarationOnly": true
   },
-  "include": ["./**/*"],
+  "include": ["./src/*"],
 }

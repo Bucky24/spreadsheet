@@ -15,9 +15,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 2px;
-  background-color: var(--border-subtle);
+  background-color: var(--tabBarBackgroundColor);
   padding: 4px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--borderColor);
   flex-shrink: 0;
 }
 
@@ -35,8 +35,8 @@
 
 .sheet-tab {
   padding: 0.375rem 1.125rem;
-  background-color: var(--tab-bg);
-  border: 1px solid var(--tab-border);
+  background-color: var(--tabBackgroundColor);
+  border: 1px solid var(--tabBorderColor);
   border-bottom: none;
   cursor: pointer;
   font-size: 0.65rem;
@@ -47,12 +47,12 @@
 }
 
 .sheet-tab:hover {
-  background-color: var(--bg-raised);
+  background-color: var(--backgroundHoverColor);
 }
 
 .sheet-tab.active {
-  background-color: var(--tab-active-bg);
-  border-bottom: 2px solid var(--tab-active-bg);
+  background-color: var(--tabActiveBackgroundColor);
+  border-bottom: 2px solid var(--tabActiveBackgroundColor);
   font-weight: bold;
   color: var(--tab-active-text);
 }
@@ -78,7 +78,7 @@
   padding: 0 0.4rem;
   font-size: 0.6rem;
   font-weight: bold;
-  color: var(--text-muted);
+  color: var(--textMutedColor);
   user-select: none;
   flex-shrink: 0;
 }
@@ -90,24 +90,24 @@
 
 .sheet-tab-info-btn {
   padding: 0 0.4rem;
-  background-color: var(--tab-bg);
-  border: 1px solid var(--tab-border);
+  background-color: var(--tabBackgroundColor);
+  border: 1px solid var(--tabBorderColor);
   border-left: none;
   border-bottom: none;
   cursor: pointer;
   font-size: 0.7rem;
-  color: var(--text-muted);
+  color: var(--textMutedColor);
   line-height: 1;
 }
 
 .sheet-tab-info-btn:hover {
-  background-color: var(--bg-raised);
-  color: var(--accent);
+  background-color: var(--backgroundHoverColor);
+  color: var(--activeColor);
 }
 
 .sheet-tab-action {
   padding: 0.375rem 0.75rem;
-  background-color: var(--green);
+  background-color: var(--actionBackgroundColor);
   border: none;
   border-radius: 4px;
   cursor: pointer;

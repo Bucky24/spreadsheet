@@ -6,8 +6,8 @@
   justify-content: center;
   width: 1.1rem;
   align-self: stretch;
-  background-color: var(--bg-raised);
-  border-left: 1px solid var(--border);
+  background-color: var(--backgroundHoverColor);
+  border-left: 1px solid var(--borderColor);
   cursor: help;
   user-select: none;
 }
@@ -19,8 +19,8 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background-color: var(--border);
-  color: var(--text-muted);
+  background-color: var(--borderColor);
+  color: var(--textMutedColor);
   font-size: 0.65rem;
   font-weight: 700;
   font-style: italic;
@@ -29,8 +29,8 @@
 
 .cell-comment-icon:hover .cell-comment-icon-glyph,
 .cell-comment-icon:focus .cell-comment-icon-glyph {
-  background-color: var(--accent);
-  color: var(--bg);
+  background-color: var(--activeColor);
+  color: var(--tabBarBackgroundColor);
 }
 
 .cell-comment-icon-tooltip {
@@ -43,8 +43,8 @@
   width: max-content;
   max-width: 280px;
   padding: 0.5rem 0.65rem;
-  background-color: var(--bg-raised);
-  border: 1px solid var(--border);
+  background-color: var(--backgroundHoverColor);
+  border: 1px solid var(--borderColor);
   border-radius: 4px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   font-size: 0.75rem;

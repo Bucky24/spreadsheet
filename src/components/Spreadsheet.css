@@ -1,10 +1,10 @@
 .spreadsheet-container {
   display: flex;
   flex-direction: column;
-  width: 100%;
+  width: calc(100% - 2px);
   flex: 1;
-  border: 1px solid var(--border);
-  background-color: var(--bg-panel);
+  border: 1px solid var(--borderColor);
+  background-color: var(--backgroundColor);
   color: var(--text);
   height: 100%;
   overflow-x: scroll;
@@ -25,7 +25,7 @@
 
 .spreadsheet th,
 .spreadsheet td {
-  border: 1px solid var(--border);
+  border: 1px solid var(--borderColor);
   padding: 0.5rem;
   min-width: 80px;
   max-width: 100px;
@@ -34,7 +34,7 @@
 }
 
 .spreadsheet th {
-  background-color: var(--bg-raised);
+  background-color: var(--backgroundHoverColor);
   color: var(--text);
   font-weight: bold;
   position: sticky;
@@ -44,17 +44,17 @@
 
 .spreadsheet .row-header {
   min-width: 40px;
-  background-color: var(--bg-raised);
+  background-color: var(--backgroundHoverColor);
 }
 
 .spreadsheet .column-header {
   text-align: center;
   font-weight: bold;
-  background-color: var(--bg-raised);
+  background-color: var(--backgroundHoverColor);
 }
 
 .spreadsheet .row-number {
-  background-color: var(--bg-raised);
+  background-color: var(--backgroundHoverColor);
   color: var(--text);
   font-weight: bold;
   text-align: center;
@@ -76,7 +76,7 @@
   border: none;
   border-radius: 2px;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--textMutedColor);
   font-size: 12px;
   line-height: 1;
   cursor: pointer;
@@ -86,12 +86,12 @@
 
 
 .spreadsheet .row-delete-btn:hover {
-  color: #fff;
-  background-color: #c0392b;
+  color: var(--deleteRowActive);
+  background-color: var(--deleteRowActiveBackground);
 }
 
 .spreadsheet .cell {
-  background-color: var(--bg-panel);
+  background-color: var(--backgroundColor);
   padding: 0;
   height: 1px; /* lets .cell-inner height: 100% resolve correctly inside a <td> */
 }
@@ -143,7 +143,7 @@
 .spreadsheet .cell-action-button {
   width: 100%;
   padding: 0.25rem 0.5rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--borderColor);
   border-radius: 4px;
   background-color: #d4860a;
   color: #fff;
@@ -161,56 +161,22 @@
 }
 
 .spreadsheet .cell-input:focus {
-  background-color: var(--bg-raised);
-  outline: 2px solid var(--accent);
+  background-color: var(--backgroundHoverColor);
+  outline: 2px solid var(--activeColor);
 }
 
 .spreadsheet .cell-input[contenteditable="false"] {
-  background-color: var(--bg-raised);
+  background-color: var(--backgroundHoverColor);
   cursor: default;
 }
 
 .spreadsheet .cell-input[contenteditable="false"]:focus {
-  background-color: var(--bg-raised);
+  background-color: var(--backgroundHoverColor);
   outline: none;
 }
 
 .spreadsheet tbody tr:hover .cell {
-  background-color: var(--hover-bg);
-}
-
-.spreadsheet-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  background-color: var(--border-subtle);
-  padding: 4px;
-  border-top: 1px solid var(--border);
-  flex-shrink: 0;
-}
-
-.spreadsheet-tabs .tab {
-  padding: 0.375rem 1.125rem;
-  background-color: var(--tab-bg);
-  border: 1px solid var(--tab-border);
-  border-bottom: none;
-  cursor: pointer;
-  font-size: 0.65rem;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: background-color 0.2s;
-  color: var(--tab-text);
-}
-
-.spreadsheet-tabs .tab:hover {
-  background-color: var(--bg-raised);
-}
-
-.spreadsheet-tabs .tab.active {
-  background-color: var(--tab-active-bg);
-  border-bottom: 2px solid var(--tab-active-bg);
-  font-weight: bold;
-  color: var(--tab-active-text);
+  background-color: var(--hoverBackgroundColor);
 }
 
 /* Formula cells */
@@ -220,17 +186,17 @@
 
 /* Readonly cells (row/column constraints) */
 .spreadsheet .cell.readonly-cell {
-  background-color: var(--bg-raised);
+  background-color: var(--backgroundHoverColor);
 }
 
 .spreadsheet .cell.readonly-cell .cell-input {
-  background-color: var(--bg-raised);
-  color: var(--text-muted);
+  background-color: var(--backgroundHoverColor);
+  color: var(--textMutedColor);
   cursor: default;
 }
 
 .spreadsheet .cell.readonly-cell .cell-input:focus {
-  background-color: var(--bg-raised);
+  background-color: var(--backgroundHoverColor);
   outline: none;
 }
 
@@ -251,8 +217,8 @@
 }
 
 .spreadsheet .cell-dropdown:focus {
-  background-color: var(--bg-raised);
-  outline: 2px solid var(--accent);
+  background-color: var(--backgroundHoverColor);
+  outline: 2px solid var(--activeColor);
 }
 
 .spreadsheet .row-group-toggle {
@@ -267,7 +233,7 @@
 
 .spreadsheet .row-group-toggle:hover,
 .spreadsheet .row-group-toggle:focus-visible {
-  background: var(--bg-panel);
+  background: var(--backgroundColor);
   outline: 1px solid currentColor;
 }
 

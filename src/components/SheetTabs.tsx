@@ -114,6 +114,7 @@ interface SheetTabsProps {
   hideTabs?: boolean;
   tabBarAddon?: (nodePath: string[]) => ReactNode;
   tabAddon?: (nodePath: string[], label: string, hasChildren: boolean) => ReactNode;
+  styles?: Record<string, string>;
 }
 
 interface TabBarsProps {
@@ -222,6 +223,34 @@ function findActivePage(tree: TabTreeNode[], activePage: string): string | null 
   return null;
 }
 
+function collectStyleVariables(styles: Record<string, string> | undefined): Record<string, string> {
+  const defaultStyles: Record<string, string> = {
+    tabBarBackgroundColor: '#999999',
+    tabBackgroundColor: '#ffffff',
+    tabActiveBackgroundColor: "#aaaaaa",
+    borderColor: '#000000',
+    backgroundHoverColor: '#aaaaaa',
+    textMutedColor: '#666666',
+    activeColor: '#cccccc',
+    backgroundColor: '#ffffff',
+    hoverBackgroundColor: '#eeeeee',
+    tabBorderColor: '#000000',
+    actionBackgroundColor: '#00ff00',
+    deleteRowActiveBackground: "#ff0000",
+    deleteRowActive: "#ffffff",
+    ...styles,
+  };
+
+  const variables = Object.keys(defaultStyles).reduce((obj: Record<string, string>, style: string) => {
+    return {
+      ...obj,
+      [`--${style}`]: defaultStyles[style],
+    }
+  }, {});
+
+  return variables;
+}
+
 /**
  * Top-level SheetTabs component. Builds the tree and manages active page state.
  */
@@ -237,9 +266,11 @@ function SheetTabs({
   hideTabs = false,
   tabBarAddon,
   tabAddon,
+  styles
 }: SheetTabsProps) {
   const pageNames = useMemo(() => Object.keys(pages), [pages]);
   const tree = useMemo(() => buildTabTree(pageNames), [pageNames]);
+  const cssVariables = useMemo(() => collectStyleVariables(styles), [styles]);
 
   const [internalActivePage, setInternalActivePage] = useState(() => {
     if (selectedTab && pageNames.includes(selectedTab)) return selectedTab;
@@ -273,7 +304,7 @@ function SheetTabs({
   const currentPage = findActivePage(tree, activePage) ?? activePage;
 
   return (
-    <div className="sheet-tabs-container">
+    <div className="sheet-tabs-container" style={{...cssVariables}}>
       {!hideTabs && (
         <div
           id="spreadsheet-tabs"
