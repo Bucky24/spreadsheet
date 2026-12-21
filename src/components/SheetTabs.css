@@ -1,0 +1,124 @@
+.sheet-tabs-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sheet-tabs-level {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.sheet-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  background-color: var(--border-subtle);
+  padding: 4px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* Below desktop width (the same 900px as useIsDesktop) the tabs stay on one line and the bar scrolls sideways instead of wrapping onto extra rows. */
+@media screen and (max-width: 899px) {
+  .sheet-tabs-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .sheet-tabs-bar > * {
+    flex-shrink: 0;
+  }
+}
+
+.sheet-tab {
+  padding: 0.375rem 1.125rem;
+  background-color: var(--tab-bg);
+  border: 1px solid var(--tab-border);
+  border-bottom: none;
+  cursor: pointer;
+  font-size: 0.65rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+  color: var(--tab-text);
+}
+
+.sheet-tab:hover {
+  background-color: var(--bg-raised);
+}
+
+.sheet-tab.active {
+  background-color: var(--tab-active-bg);
+  border-bottom: 2px solid var(--tab-active-bg);
+  font-weight: bold;
+  color: var(--tab-active-text);
+}
+
+.sheet-tab.disabled,
+.sheet-tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sheet-tab.has-children::after {
+  content: ' ▸';
+  font-size: 0.55rem;
+}
+
+.sheet-tab.has-children.active::after {
+  content: ' ▾';
+}
+
+.sheet-tab-level-number {
+  display: flex;
+  align-items: center;
+  padding: 0 0.4rem;
+  font-size: 0.6rem;
+  font-weight: bold;
+  color: var(--text-muted);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.sheet-tab-wrapper {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.sheet-tab-info-btn {
+  padding: 0 0.4rem;
+  background-color: var(--tab-bg);
+  border: 1px solid var(--tab-border);
+  border-left: none;
+  border-bottom: none;
+  cursor: pointer;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+.sheet-tab-info-btn:hover {
+  background-color: var(--bg-raised);
+  color: var(--accent);
+}
+
+.sheet-tab-action {
+  padding: 0.375rem 0.75rem;
+  background-color: var(--green);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #fff;
+  line-height: 1;
+  margin-left: 4px;
+}
+
+.sheet-tab-action:hover {
+  opacity: 0.85;
+  color: #fff;
+  border-color: transparent;
+}

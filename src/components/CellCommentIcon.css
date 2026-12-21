@@ -1,0 +1,57 @@
+.cell-comment-icon {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  align-self: stretch;
+  background-color: var(--bg-raised);
+  border-left: 1px solid var(--border);
+  cursor: help;
+  user-select: none;
+}
+
+.cell-comment-icon-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--border);
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-style: italic;
+  font-family: serif;
+}
+
+.cell-comment-icon:hover .cell-comment-icon-glyph,
+.cell-comment-icon:focus .cell-comment-icon-glyph {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+.cell-comment-icon-tooltip {
+  /* position: fixed + left-or-right/top set inline via JS (see CellCommentIcon.tsx), anchored
+     beside the icon (or below it when there's no room, e.g. on a phone), and rendered in a portal
+     on the body so it sits above the spreadsheet's sticky header, row markers and frozen rows
+     instead of being clipped or covered by them. */
+  position: fixed;
+  z-index: 1000;
+  width: max-content;
+  max-width: 280px;
+  padding: 0.5rem 0.65rem;
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  text-align: left;
+  white-space: pre-wrap;
+  pointer-events: none;
+}

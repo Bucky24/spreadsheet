@@ -1,0 +1,33 @@
+.context-menu {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  z-index: 1000;
+  min-width: 180px;
+  padding: 4px 0;
+}
+
+.context-menu button {
+  background-color: var(--bg-panel) !important;
+  color: var(--text) !important;
+  display: block;
+  width: 100%;
+  padding: 8px 16px;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.context-menu button:hover {
+  background-color: var(--hover-bg) !important;
+}
+
+.context-menu button.danger {
+  color: var(--red) !important;
+}
+
+.context-menu button.danger:hover {
+  background-color: var(--hover-bg) !important;
+}

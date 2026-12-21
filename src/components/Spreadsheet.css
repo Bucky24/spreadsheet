@@ -1,0 +1,280 @@
+.spreadsheet-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  flex: 1;
+  border: 1px solid var(--border);
+  background-color: var(--bg-panel);
+  color: var(--text);
+  height: 100%;
+  overflow-x: scroll;
+}
+
+.spreadsheet {
+  overflow: auto;
+  flex: 1;
+  position: relative;
+}
+
+.spreadsheet table {
+  border-collapse: collapse;
+  font-family: monospace;
+  font-size: 0.9rem;
+  min-width: max-content;
+}
+
+.spreadsheet th,
+.spreadsheet td {
+  border: 1px solid var(--border);
+  padding: 0.5rem;
+  min-width: 80px;
+  max-width: 100px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.spreadsheet th {
+  background-color: var(--bg-raised);
+  color: var(--text);
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.spreadsheet .row-header {
+  min-width: 40px;
+  background-color: var(--bg-raised);
+}
+
+.spreadsheet .column-header {
+  text-align: center;
+  font-weight: bold;
+  background-color: var(--bg-raised);
+}
+
+.spreadsheet .row-number {
+  background-color: var(--bg-raised);
+  color: var(--text);
+  font-weight: bold;
+  text-align: center;
+  min-width: 40px;
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  white-space: nowrap;
+}
+
+.spreadsheet .row-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.1s, background-color 0.1s;
+  vertical-align: middle;
+}
+
+
+.spreadsheet .row-delete-btn:hover {
+  color: #fff;
+  background-color: #c0392b;
+}
+
+.spreadsheet .cell {
+  background-color: var(--bg-panel);
+  padding: 0;
+  height: 1px; /* lets .cell-inner height: 100% resolve correctly inside a <td> */
+}
+
+.spreadsheet .cell-inner {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 100%;
+}
+
+.spreadsheet .cell-input {
+  width: 100%;
+  min-height: 1.5rem;
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0.5rem;
+  font-family: monospace;
+  font-size: 0.9rem;
+  background: transparent;
+  color: var(--text);
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  box-sizing: border-box;
+  line-height: 1.2;
+  flex-grow: 1;
+}
+
+/* [truncate] cells keep their text on one line and cut it off with an ellipsis (the full text is
+   the cell's tooltip) instead of wrapping onto extra lines; focusing the cell to edit shows it all.
+   Only the text element clips — the wrapper must not, or a dropdown menu opening inside the cell
+   (SearchableDropdown positions it absolutely) would be cut off. */
+.spreadsheet .cell-input.truncate {
+  min-width: 0; /* lets the flex item shrink below its text so the ellipsis can apply */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: normal;
+}
+
+.spreadsheet .cell-input.truncate:focus {
+  text-overflow: clip;
+}
+
+/* An [action:...] cell: a button across the cell, its label the cell's text. */
+.spreadsheet .cell-action-button {
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: #d4860a;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.spreadsheet .cell-action-button:hover:not(:disabled) {
+  background-color: #e8960c;
+}
+
+.spreadsheet .cell-action-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.spreadsheet .cell-input:focus {
+  background-color: var(--bg-raised);
+  outline: 2px solid var(--accent);
+}
+
+.spreadsheet .cell-input[contenteditable="false"] {
+  background-color: var(--bg-raised);
+  cursor: default;
+}
+
+.spreadsheet .cell-input[contenteditable="false"]:focus {
+  background-color: var(--bg-raised);
+  outline: none;
+}
+
+.spreadsheet tbody tr:hover .cell {
+  background-color: var(--hover-bg);
+}
+
+.spreadsheet-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  background-color: var(--border-subtle);
+  padding: 4px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.spreadsheet-tabs .tab {
+  padding: 0.375rem 1.125rem;
+  background-color: var(--tab-bg);
+  border: 1px solid var(--tab-border);
+  border-bottom: none;
+  cursor: pointer;
+  font-size: 0.65rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+  color: var(--tab-text);
+}
+
+.spreadsheet-tabs .tab:hover {
+  background-color: var(--bg-raised);
+}
+
+.spreadsheet-tabs .tab.active {
+  background-color: var(--tab-active-bg);
+  border-bottom: 2px solid var(--tab-active-bg);
+  font-weight: bold;
+  color: var(--tab-active-text);
+}
+
+/* Formula cells */
+.spreadsheet .cell.formula-cell .cell-input {
+  color: var(--link);
+}
+
+/* Readonly cells (row/column constraints) */
+.spreadsheet .cell.readonly-cell {
+  background-color: var(--bg-raised);
+}
+
+.spreadsheet .cell.readonly-cell .cell-input {
+  background-color: var(--bg-raised);
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.spreadsheet .cell.readonly-cell .cell-input:focus {
+  background-color: var(--bg-raised);
+  outline: none;
+}
+
+/* Dropdown cells */
+.spreadsheet .cell-dropdown {
+  width: 100%;
+  min-height: 1.5rem;
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0.25rem;
+  font-family: monospace;
+  font-size: 0.9rem;
+  background: transparent;
+  color: var(--text);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.spreadsheet .cell-dropdown:focus {
+  background-color: var(--bg-raised);
+  outline: 2px solid var(--accent);
+}
+
+.spreadsheet .row-group-toggle {
+  padding: 0 4px;
+  margin-right: 4px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.spreadsheet .row-group-toggle:hover,
+.spreadsheet .row-group-toggle:focus-visible {
+  background: var(--bg-panel);
+  outline: 1px solid currentColor;
+}
+
+/* On a phone a sheet with only a few columns would stop short of the right edge (its cells are
+   capped at ~100px), so the table fills the container and the columns share the spare width. */
+@media screen and (max-width: 700px) {
+  .spreadsheet table {
+    width: 100%;
+  }
+}
