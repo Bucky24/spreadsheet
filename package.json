@@ -32,6 +32,6 @@
     "vite": "^8.4.4"
   },
   "dependencies": {
-    "@bucky24/toolbox": "^0.8.3"
+    "@bucky24/toolbox": "^0.8.4"
   }
 }

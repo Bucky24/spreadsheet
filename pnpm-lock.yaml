@@ -208,8 +208,8 @@ importers:
   .:
     dependencies:
       '@bucky24/toolbox':
-        specifier: ^0.8.3
-        version: 0.8.3
+        specifier: ^0.8.4
+        version: 0.8.4
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -238,8 +238,8 @@ importers:
 
 packages:
 
-  '@bucky24/toolbox@0.8.3':
-    resolution: {integrity: sha512-435k9SIOhKv0eZ9pmKJLO1dz4Cjmg93HVUrZnToVdrfBpkSKogwSV1tY6BAs/7FpX28h4WLIoCPmKsYKz3g6rA==}
+  '@bucky24/toolbox@0.8.4':
+    resolution: {integrity: sha512-rJKDvKktPdHl7E6URP/3Rw9GhpVCHFPgwx8dqfVuIabFzkt1WSm4Y2lhvxAZabzwjYt41uYmoN0rcmjtBdlihQ==}
 
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
@@ -696,7 +696,7 @@ packages:
 
 snapshots:
 
-  '@bucky24/toolbox@0.8.3': {}
+  '@bucky24/toolbox@0.8.4': {}
 
   '@oxc-project/types@0.163.0': {}
 
