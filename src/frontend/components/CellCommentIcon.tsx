@@ -9,6 +9,7 @@ interface CellCommentIconProps {
   // the cell instead of always showing the default --backgroundHoverColor regardless of the cell's [bg:...]
   // tag. Falls back to --backgroundHoverColor (via CSS) when the cell has no explicit background.
   backgroundColor?: string;
+  variables: Record<string, string>;
 }
 
 // Matches .cell-comment-icon-tooltip's max-width in CellCommentIcon.css.
@@ -25,7 +26,7 @@ const TOOLTIP_MAX_WIDTH = 280;
  * outside the editable area entirely so it's never part of what gets selected, copied, or typed
  * into. Hovering or focusing it shows the cell's comment text as a tooltip.
  */
-function CellCommentIcon({ comment, backgroundColor }: CellCommentIconProps) {
+function CellCommentIcon({ comment, backgroundColor, variables }: CellCommentIconProps) {
   const iconRef = useRef<HTMLSpanElement>(null);
   const [position, setPosition] = useState<TooltipPosition | null>(null);
 
@@ -56,7 +57,7 @@ function CellCommentIcon({ comment, backgroundColor }: CellCommentIconProps) {
         <span
           className="cell-comment-icon-tooltip"
           role="tooltip"
-          style={position}
+          style={{...position, ...variables}}
         >
           {comment}
         </span>,

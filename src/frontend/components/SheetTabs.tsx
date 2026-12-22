@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback, useEffect, ReactNode } from 'react';
 import Spreadsheet from './Spreadsheet';
-import type { Script, CellAction, DropdownOption } from '../types';
+import type { Script, CellAction, DropdownOption } from '../../common/types';
 import './SheetTabs.css';
 
 export interface TabTreeNode {
@@ -331,6 +331,7 @@ function SheetTabs({
         getDropdownOptions={getDropdownOptions ? (col: number, row: number) => getDropdownOptions(currentPage, col, row) : undefined}
         onAction={onAction}
         selectAllOnClick={selectAllOnClick}
+        variables={cssVariables}
       />
     </div>
   );

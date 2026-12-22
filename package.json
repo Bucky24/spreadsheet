@@ -8,19 +8,26 @@
   ],
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+        "import": "./dist/frontend/index.mjs",
+        "types": "./dist/frontend/index.d.ts"
+    },
+    "./server": {
+        "import": "./dist/server/index.js",
+        "types": "./dist/server/index.d.ts",
+        "require": "./dist/server/index.js"
     }
   },
   "scripts": {
     "basic_example": "vite --config ./examples/basic_example/vite.config.ts",
-    "build": "vite build && tsc -b",
-    "prepublishOnly": "npm run build"
+    "build:frontend": "vite build && tsc --project src/frontend/tsconfig.json",
+    "build:server": "tsc --project src/server/tsconfig.json",
+    "build": "npm run build:frontend && npm run build:server",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module",
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
@@ -30,7 +37,8 @@
     "react-dom": "^19.3.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
-    "vite-plugin-lib-inject-css": "^2.2.2"
+    "vite-plugin-lib-inject-css": "^2.2.2",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@bucky24/toolbox": "^0.8.4"

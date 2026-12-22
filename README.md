@@ -27,7 +27,7 @@ The system has its own default styling. If you override, it expects the followin
 
 | style | usage |
 | -- | -- |
-| tabBarBackgroundColor | background color of tab bar and of comments |
+| tabBarBackgroundColor | background color of tab bar and of the comment icon on hover |
 | tabBackgroundColor | background color of inactive tabs |
 | tabActiveBackgroundColor | background color of active tabs |
 | borderColor | border color of comment icon, comment tooltip, context menu, tab bar, spreadsheet container, and spreadsheet cells |

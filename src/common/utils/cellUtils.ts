@@ -1,4 +1,4 @@
-import { CellData, SheetHeader, SheetRowGroup } from "../types";
+import { CellData, CellOption, SheetHeader, SheetHeaderOptions, SheetRowGroup } from "../../common/types";
 
 /**
  * Parse [bg:color] and [fg:color] tags from a cell value, taking off the quotes of a quoted cell.
@@ -241,4 +241,38 @@ const CELL_TAG_PATTERN = /\[(?:(?:bg|fg|options|action|id):[^\]]*|\/?writable|tr
 /** Removes every cell-level tag (see CELL_TAG_PATTERN), leaving the cell's text. */
 export function stripCellTags(text: string): string {
   return text.replace(CELL_TAG_PATTERN, '');
+}
+
+/** Serialises a [header] block ([header]\n<json>\n[/header]\n), or '' when there is nothing to say. */
+export function buildSheetHeaderBlock(header: SheetHeaderOptions & { rowGroups?: SheetRowGroup[] }): string {
+  const out: SheetHeader = {};
+  if (header.readonly) out.readonly = true;
+  if (header.columnWidths?.length) out.columnWidths = header.columnWidths;
+  if (header.frozenRows && header.frozenRows > 0) out.frozenRows = header.frozenRows;
+  if (header.rowGroups?.length) out.rowGroups = header.rowGroups;
+  return Object.keys(out).length ? `[header]\n${JSON.stringify(out)}\n[/header]\n` : '';
+}
+
+/**
+ * Prepends a [header] block to a hand-built (non-template) sheet's CSV. Templates get the same
+ * block from the readonly:/columnwidths: commands instead.
+ */
+export function withSheetHeader(csv: string, options: SheetHeaderOptions): string {
+  return buildSheetHeaderBlock(options) + csv;
+}
+
+/** Whether a cell is a quoted one that splitCsvRow keeps whole: its text, after any leading tags, opens with a quote that closes. */
+export function isQuotedCell(rawCell: string): boolean {
+  const body = rawCell.slice(leadingCellTags(rawCell).length);
+  return body.startsWith('"') && closingQuoteIndex(body, 0) !== -1;
+}
+
+/* its quotes and backslashes escaped, so it can't end the quote early. */
+export function escapeForQuotedCell(text: string): string {
+  return text.replace(/[\\"]/g, '\\$&');
+}
+
+/** Label/value options use URI-encoded @value=label pairs; plain options remain supported. */
+export function formatCellOptions(options: CellOption[]): string {
+  return `[options:${options.map(({ value, label }) => `@${encodeURIComponent(value)}=${encodeURIComponent(label)}`).join('|')}]`;
 }

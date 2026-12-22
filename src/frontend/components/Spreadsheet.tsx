@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import ContextMenu, { ContextMenuAction } from './ContextMenu';
 import CellCommentIcon from './CellCommentIcon';
 import { DropdownOption, SearchableDropdown } from '@bucky24/toolbox/client';
-import { evaluateCellValue } from '../utils/formula';
+import { evaluateCellValue } from '../../common/utils/formula';
 import {
   parseCellData,
   splitSheetPrefix,
@@ -13,8 +13,8 @@ import {
   getCoveredColumns,
   leadingCellTags,
   splitCsvRow,
-} from '../utils/cellUtils';
-import { CellAction, CellData, SpreadsheetData, Script, SpreadsheetTrigger } from '../types';
+} from '../../common/utils/cellUtils';
+import { CellAction, CellData, SpreadsheetData, Script, SpreadsheetTrigger } from '../../common/types';
 import { loadSheetSettings, saveCollapsedGroup } from '../utils/settings';
 
 import './Spreadsheet.css';
@@ -31,6 +31,7 @@ interface SpreadsheetProps {
   onAction?: (action: CellAction, page: string, setCell: (target: string, value: string) => void) => void;
   // Called with every page's current text (edits included) whenever the sheet's data changes, e.g. so a host can read it live.
   onPagesChange?: (pages: SpreadsheetData) => void;
+  variables: Record<string, string>;
 }
 
 function parseCsv(csv: string): string[][] {
@@ -70,6 +71,7 @@ function Spreadsheet({
   onAction,
   onPagesChange,
   selectAllOnClick,
+  variables,
 }: SpreadsheetProps) {
   const [sheetSettings, setSheetSettings] = useState(loadSheetSettings);
   const [spreadsheetData, setSpreadsheetData] = useState<SpreadsheetData>(pages);
@@ -613,7 +615,11 @@ function Spreadsheet({
                             {cellLabel}
                           </div>
                         )}
-                        {mergedData.comment && <CellCommentIcon comment={mergedData.comment} backgroundColor={mergedData.backgroundColor} />}
+                        {mergedData.comment && <CellCommentIcon
+                          comment={mergedData.comment}
+                          backgroundColor={mergedData.backgroundColor}
+                          variables={variables}
+                        />}
                         </div>
                       </td>
                     );

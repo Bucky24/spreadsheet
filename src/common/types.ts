@@ -73,3 +73,10 @@ export interface SheetRowGroup {
   // stored for this group always wins over it.
   collapsed?: boolean;
 }
+
+/** What a sheet's [header] block can carry besides rowGroups, which are computed during rendering. */
+export interface SheetHeaderOptions {
+  readonly?: boolean;
+  columnWidths?: number[];
+  frozenRows?: number;
+}

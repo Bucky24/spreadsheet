@@ -9,7 +9,7 @@ export default defineConfig({
   publicDir: path.resolve(__dirname, 'public'),
   resolve: {
     alias: {
-      '@bucky24/spreadsheet': path.resolve(__dirname, "..", "..", "src", "index.ts"),
+      '@bucky24/spreadsheet': path.resolve(__dirname, "..", "..", "src", "frontend", "index.ts"),
     }
   },
   server: {

@@ -1,3 +1,4 @@
 export * from "./components/SheetTabs";
 export { default as SheetTabs} from "./components/SheetTabs";
-export * from './types';
+export * from '../common/types';
+export * from '../common/utils/cellUtils';

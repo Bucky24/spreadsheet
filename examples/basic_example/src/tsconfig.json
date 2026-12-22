@@ -1,11 +1,11 @@
 {
-  "extends": "../../../tsconfig.json",
+  "extends": "../../../src/frontend/tsconfig.json",
   "compilerOptions": {
     "noEmit": true,
     "rootDir": "../../..",
     "paths": {
-      "@bucky24/spreadsheet": ["../../../src/index.ts"],
-      "@bucky24/spreadsheet/*": ["../../../src/*"]
+      "@bucky24/spreadsheet": ["../../../src/frontend/index.ts"],
+      "@bucky24/spreadsheet/*": ["../../../src/frontend/*"]
     }
   },
   "include": ["./**/*"]
