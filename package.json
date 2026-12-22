@@ -1,6 +1,6 @@
 {
   "name": "@bucky24/spreadsheet",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "",
   "main": "dist/index.js",
   "files": [
@@ -8,19 +8,19 @@
   ],
   "exports": {
     ".": {
-        "types": "./dist/frontend/index.d.ts",
-        "import": "./dist/frontend/index.mjs"
+      "types": "./dist/frontend/index.d.ts",
+      "import": "./dist/frontend/index.mjs"
     },
     "./server": {
-        "types": "./dist/server/index.d.ts",
-        "import": "./dist/server/index.js",
-        "require": "./dist/server/index.js"
+      "types": "./dist/server/index.d.ts",
+      "import": "./dist/server/index.mjs",
+      "require": "./dist/server/index.cjs"
     }
   },
   "scripts": {
     "basic_example": "vite --config ./examples/basic_example/vite.config.ts",
     "build:frontend": "vite build && tsc --project src/frontend/tsconfig.json",
-    "build:server": "tsc --project src/server/tsconfig.json",
+    "build:server": "tsdown src/server/index.ts --out-dir dist/server --format cjs,esm --dts --tsconfig ./src/server/tsconfig.json",
     "build": "npm run build:frontend && npm run build:server",
     "prepublishOnly": "npm run build",
     "test": "vitest run"
@@ -35,6 +35,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "tsdown": "^0.23.11",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vite-plugin-lib-inject-css": "^2.2.2",
