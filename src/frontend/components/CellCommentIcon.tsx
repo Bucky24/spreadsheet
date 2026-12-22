@@ -51,8 +51,7 @@ function CellCommentIcon({ comment, backgroundColor, variables }: CellCommentIco
       <span className="cell-comment-icon-glyph" aria-hidden="true">i</span>
       {/* Portaled to the body: a frozen row's cell is sticky with its own z-index, which makes it a
           stacking context, so a tooltip rendered inside it would sit under the sticky row markers
-          and header no matter how high its own z-index is. The theme variables live on the body, so
-          the tooltip still gets them. */}
+          and header no matter how high its own z-index is. The theme variables are passed in directly */}
       {position && createPortal(
         <span
           className="cell-comment-icon-tooltip"

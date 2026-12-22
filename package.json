@@ -1,5 +1,5 @@
 {
-  "name": "spreadsheet",
+  "name": "@bucky24/spreadsheet",
   "version": "0.1.0",
   "description": "",
   "main": "dist/index.js",
@@ -42,5 +42,8 @@
   },
   "dependencies": {
     "@bucky24/toolbox": "^0.8.4"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1"
   }
 }
