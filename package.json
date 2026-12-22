@@ -8,12 +8,12 @@
   ],
   "exports": {
     ".": {
-        "import": "./dist/frontend/index.mjs",
-        "types": "./dist/frontend/index.d.ts"
+        "types": "./dist/frontend/index.d.ts",
+        "import": "./dist/frontend/index.mjs"
     },
     "./server": {
-        "import": "./dist/server/index.js",
         "types": "./dist/server/index.d.ts",
+        "import": "./dist/server/index.js",
         "require": "./dist/server/index.js"
     }
   },
@@ -44,6 +44,7 @@
     "@bucky24/toolbox": "^0.8.4"
   },
   "peerDependencies": {
-    "react": "^18.3.1"
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
   }
 }
